@@ -1,0 +1,784 @@
+(APIServer pid=8358) INFO 12-14 06:33:03 [startup.py:38] 
+(APIServer pid=8358) INFO 12-14 06:33:03 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=8358) INFO 12-14 06:33:03 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.35.0
+(APIServer pid=8358) INFO 12-14 06:33:03 [startup.py:38]   █▄█▀ █     █     █     █  model   Qwen/Qwen2.5-7B-Instruct
+(APIServer pid=8358) INFO 12-14 06:33:03 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=8358) INFO 12-14 06:33:03 [startup.py:38] 
+(APIServer pid=8358) INFO 12-14 06:33:03 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen2.5-7B-Instruct', 'model': 'Qwen/Qwen2.5-7B-Instruct', 'max_model_len': 4096, 'max_num_seqs': 32}
+(APIServer pid=8358) INFO 12-14 06:33:03 [arg_utils.py:941] HF_HUB_OFFLINE is True, replace model_id [Qwen/Qwen2.5-7B-Instruct] to model_path [/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28]
+(APIServer pid=8358) INFO 12-14 06:33:03 [model.py:788] Resolved architecture: Qwen2ForCausalLM
+(APIServer pid=8358) INFO 12-14 06:33:03 [model.py:2434] Using max model len 4096
+(APIServer pid=8358) INFO 12-14 06:33:04 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(APIServer pid=8358) INFO 12-14 06:33:07 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+(EngineCore pid=8596) INFO 12-14 06:33:13 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28', speculative_config=None, tokenizer='/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::qwen_gdn_attention_core_fused_norm_rocm', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::nemotron_shortcut_gdp', 'vllm::nemotron_shortcut_sdsa_indexer', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64], 'max_prefill_cudagraph_capture_tokens': 64, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32], 'max_decode_cudagraph_capture_requests': 32, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 64, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+(EngineCore pid=8596) INFO 12-14 06:33:14 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_7cb1ce53a41449b8a156c87549484cb5 backend=nccl
+(EngineCore pid=8596) INFO 12-14 06:33:14 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=8596) INFO 12-14 06:33:14 [cuda.py:240] NVIDIA Confidential Computing not detected via NVML
+(EngineCore pid=8596) INFO 12-14 06:33:14 [model_runner.py:421] Loading model from scratch...
+(EngineCore pid=8596) INFO 12-14 06:33:14 [base.py:189] Using Transformers modeling backend.
+(EngineCore pid=8596) INFO 12-14 06:33:15 [base.py:789] Fused: q_proj + k_proj + v_proj (self_attn: Qwen2Attention) -> qkv_proj (QKVParallelLinear)
+(EngineCore pid=8596) INFO 12-14 06:33:15 [base.py:789] Found: self_attn (Qwen2Attention) -> attention interface
+(EngineCore pid=8596) INFO 12-14 06:33:15 [base.py:789] Fused: gate_proj + up_proj (mlp: Qwen2MLP) -> gate_up_proj (MergedColumnParallelLinear)
+(EngineCore pid=8596) INFO 12-14 06:33:15 [base.py:789] Fused: input_layernorm (Qwen2RMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=8596) INFO 12-14 06:33:15 [base.py:789] Fused: post_attention_layernorm (Qwen2RMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=8596) INFO 12-14 06:33:15 [base.py:789] Fused: norm (Qwen2RMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=8596) INFO 12-14 06:33:15 [flash_attn.py:1201] Using FlashAttention version 2
+(EngineCore pid=8596) INFO 12-14 06:33:15 [base_loader.py:149] Initializing model took 1.261671 seconds
+(EngineCore pid=8596) INFO 12-14 06:33:15 [weight_utils.py:1090] Filesystem type for checkpoints: XFS. Checkpoint size: 14.19 GiB. Available RAM: 807.01 GiB.
+(EngineCore pid=8596) INFO 12-14 06:33:15 [weight_utils.py:1113] Auto-prefetch is disabled because the filesystem (XFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:00<00:00,  4.85it/s]
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:00<00:00,  4.58it/s]
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:00<00:00,  4.63it/s]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:00<00:00,  4.96it/s]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:00<00:00,  4.84it/s]
+
+(EngineCore pid=8596) INFO 12-14 06:33:16 [default_loader.py:572] Loading weights took 0.84 seconds
+(EngineCore pid=8596) INFO 12-14 06:33:16 [utils.py:415] Backends selected for TransformersForCausalLM (/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28):
+(EngineCore pid=8596) INFO 12-14 06:33:16 [utils.py:415]   layer     | count | backend                  | modules
+(EngineCore pid=8596) INFO 12-14 06:33:16 [utils.py:415]   attention |    28 | FLASH_ATTN               | model.layers.[0-27].self_attn.attn
+(EngineCore pid=8596) INFO 12-14 06:33:16 [utils.py:415]   linear    |   114 | unquantized [w=bfloat16] | model.embed_tokens, model.layers.[0-27].self_attn.{o_proj,qkv_proj}, model.layers.[0-27].mlp.{down_proj,gate_up_proj}, lm_head
+(EngineCore pid=8596) INFO 12-14 06:33:17 [model_runner.py:461] Model loading took 14.28 GiB memory and 2.344885 seconds
+(EngineCore pid=8596) INFO 12-14 06:33:17 [topk_topp_sampler.py:119] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=8596) INFO 12-14 06:33:17 [torch_utils.py:302] Reducing Torch threads from 64 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=8596) INFO 12-14 06:33:17 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=8596) INFO 12-14 06:33:17 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=8596) INFO 12-14 06:33:23 [backends.py:1065] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/f08a033a2b/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=8596) INFO 12-14 06:33:23 [backends.py:1122] [backbone] Dynamo bytecode transform time: 6.57 s
+(EngineCore pid=8596) INFO 12-14 06:33:29 [backends.py:378] [backbone] Compiling a graph for compile range (1, 2048) takes 5.50 s
+(EngineCore pid=8596) INFO 12-14 06:33:29 [monitor.py:62] [backbone] torch.compile and initial profiling/warmup run together took 12.63 s in total
+(EngineCore pid=8596) INFO 12-14 06:33:31 [gpu_worker.py:866] Available KV cache memory: 29.03 GiB
+(EngineCore pid=8596) INFO 12-14 06:33:31 [kernel_warmup.py:298] JIT kernel warmup starting.
+(EngineCore pid=8596) INFO 12-14 06:33:31 [kernel_warmup.py:308] JIT kernel warmup finished in 0.00s.
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/11 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 3/11 [00:00<00:00, 24.23it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 6/11 [00:00<00:00, 25.60it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 9/11 [00:00<00:00, 26.91it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 11/11 [00:00<00:00, 26.84it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/7 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  43%|████▎     | 3/7 [00:00<00:00, 29.86it/s]Capturing CUDA graphs (FULL): 100%|██████████| 7/7 [00:00<00:00, 32.87it/s]Capturing CUDA graphs (FULL): 100%|██████████| 7/7 [00:00<00:00, 32.43it/s]
+(EngineCore pid=8596) INFO 12-14 06:33:34 [model_runner.py:1247] Graph capturing finished in 1 secs, took 0.12 GiB
+(EngineCore pid=8596) INFO 12-14 06:33:34 [gpu_worker.py:1237] Free memory on device (43.88/44.4 GiB) on startup. Desired GPU memory utilization is (1.0, 44.4 GiB). Actual usage is 14.33 GiB for consumed memory (weights + non-torch), 1.04 GiB for peak activation, and 0.12 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=30889458688` (28.77 GiB) to fit into requested memory, or `--kv-cache-memory=30325128192` (28.24 GiB) to fully utilize gpu memory. Current kv cache memory in use is 29.03 GiB.
+(EngineCore pid=8596) INFO 12-14 06:33:37 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=8596) INFO 12-14 06:33:38 [extensible_kv_cache.py:710] Memory after warmup: 29.36 GiB free, 0.05 GiB committed to the KV cache, 1.04 GiB kept for transient activations (1.04 GiB allocated at peak, 0.57 GiB of torch reservation growth); 8000 KV cache blocks (27.34 GiB) fit within the requested 44.4 GiB. Torch may reserve up to 15.96 GiB.
+(EngineCore pid=8596) INFO 12-14 06:33:38 [kv_cache_utils.py:1218] GPU KV cache size: 512,000 tokens, Maximum concurrency for 4,096 tokens per request: 125.00x
+(EngineCore pid=8596) INFO 12-14 06:33:38 [extensible_kv_cache.py:546] Extended KV cache to 8000 blocks (27.34 GiB).
+(EngineCore pid=8596) INFO 12-14 06:33:38 [core.py:445] init engine (profile, create kv cache, warmup model) took 21.15 s (compilation: 12.63 s)
+(EngineCore pid=8596) INFO 12-14 06:33:38 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(APIServer pid=8358) INFO 12-14 06:33:38 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=8358) INFO 12-14 06:33:38 [factories.py:109] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=8358) INFO 12-14 06:33:38 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=8358) WARNING 12-14 06:33:38 [model.py:2156] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'repetition_penalty': 1.05, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=8358) INFO 12-14 06:33:38 [entry.py:139] Starting vLLM server on http://0.0.0.0:8000
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:189] Available routes are:
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /docs, Methods: GET, HEAD
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /load, Methods: GET
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /version, Methods: GET
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /kv_event_sources, Methods: GET
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /health, Methods: GET
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /health_generate, Methods: GET
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /metrics, Methods: GET
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /tokenize, Methods: POST
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /detokenize, Methods: POST
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /v1/models, Methods: GET
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /v1/systemone, Methods: POST
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /v1/decisions, Methods: POST
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /ping, Methods: GET
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /ping, Methods: POST
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /invocations, Methods: POST
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /v1/responses, Methods: POST
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /v1/completions, Methods: POST
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /v1/messages, Methods: POST
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /generative_scoring, Methods: POST
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /v1/chat/completions/render, Methods: POST (disabled)
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /v1/messages/render, Methods: POST (disabled)
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /v1/completions/render, Methods: POST (disabled)
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /v1/responses/render, Methods: POST (disabled)
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /v1/chat/completions/derender, Methods: POST (disabled)
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /v1/completions/derender, Methods: POST (disabled)
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /inference/v1/generate, Methods: POST (disabled)
+(APIServer pid=8358) INFO 12-14 06:33:38 [launcher.py:199] Route: /inference/v1/abort_requests, Methods: POST (disabled)
+INFO:     Started server process [8358]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:44864 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44870 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44872 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44872 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44872 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44898 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44894 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44902 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44878 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44904 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44906 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44914 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44954 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44928 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44950 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44942 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44970 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44972 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44998 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44984 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44982 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45008 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45022 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45036 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45040 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45066 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45052 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45074 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45084 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45100 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45120 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45116 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45122 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45124 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45114 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45138 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45158 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45144 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45180 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45186 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45190 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45170 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45192 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45198 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45200 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45220 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45204 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45224 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45226 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45240 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45258 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45270 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45280 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45278 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45288 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45254 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45306 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45292 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45312 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45346 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45330 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45348 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45322 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45364 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45352 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45382 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45394 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45366 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45374 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45408 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45420 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45406 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45450 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45472 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45466 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45460 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45478 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45434 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45492 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45504 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45506 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45512 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45522 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45520 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45508 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45538 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45550 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45566 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45590 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45598 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45594 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45582 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45618 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45606 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45620 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45648 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45640 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45664 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45630 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45694 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45700 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45680 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45732 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45734 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45722 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45708 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45772 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45744 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45756 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43476 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43462 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43492 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43496 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43494 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43518 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43504 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43530 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43544 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43540 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43560 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43548 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43574 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43582 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43590 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43606 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43620 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43648 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43636 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43664 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43658 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43678 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43680 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=8358) INFO 12-14 06:33:59 [loggers.py:347] Engine 000: Avg prompt throughput: 3276.5 tokens/s, Avg generation throughput: 881.3 tokens/s, Running: 32 reqs, Waiting: 64 reqs, Finished: 32 reqs, GPU KV cache usage: 3.6%, Prefix cache hit rate: 0.0%
+(APIServer pid=8358) INFO 12-14 06:34:09 [loggers.py:347] Engine 000: Avg prompt throughput: 1638.2 tokens/s, Avg generation throughput: 1109.7 tokens/s, Running: 32 reqs, Waiting: 32 reqs, Finished: 32 reqs, GPU KV cache usage: 4.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=8358) INFO 12-14 06:34:19 [loggers.py:347] Engine 000: Avg prompt throughput: 1638.1 tokens/s, Avg generation throughput: 1106.5 tokens/s, Running: 32 reqs, Waiting: 0 reqs, Finished: 32 reqs, GPU KV cache usage: 4.8%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:45700 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45680 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48782 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48796 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48812 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48828 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48842 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48852 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48854 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48866 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48870 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=8358) INFO 12-14 06:34:29 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 178.9 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 32 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:48886 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48902 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48916 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48916 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48916 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56044 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56058 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56032 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56074 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56066 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56106 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56084 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56094 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56116 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56108 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56140 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56144 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56130 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56160 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56150 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56168 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56152 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56182 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56216 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56190 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56226 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56206 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56192 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56238 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56230 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56248 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56276 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56262 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56304 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56290 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56298 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56332 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56318 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56354 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56340 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56370 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56344 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56386 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56400 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56402 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56404 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56426 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56410 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56428 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56442 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56458 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56474 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56472 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56470 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56478 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56502 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56496 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56482 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56528 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56512 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56524 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56542 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56568 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56552 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56582 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56592 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56590 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56572 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56608 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56622 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56620 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56652 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56636 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56656 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56684 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56692 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56672 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56702 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56708 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56716 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56736 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56752 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56726 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56760 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56754 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56772 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56786 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56802 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56822 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56806 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56812 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56828 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56842 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56830 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56866 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56858 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56870 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56874 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56900 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56904 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56890 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56920 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56910 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56930 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56922 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56944 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56956 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56972 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57014 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57002 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56986 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57024 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57038 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57042 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57046 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57054 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57064 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57080 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57096 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57088 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57098 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57108 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57128 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57118 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57160 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57164 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57152 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57140 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57198 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57190 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57212 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57176 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57222 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57230 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57232 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57246 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57252 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57274 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57258 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57312 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57288 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57314 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57290 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57304 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57344 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57356 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57328 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57366 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57384 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57370 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57404 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57398 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57406 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57410 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57430 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57424 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57442 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57446 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57454 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57470 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57478 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57524 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57492 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57504 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57518 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57536 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57558 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57572 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57550 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57598 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57624 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57610 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57640 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57638 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57582 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57650 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57666 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57668 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57654 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57702 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57696 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57680 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57712 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57710 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57704 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57722 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57730 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57748 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57736 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57756 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57776 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57764 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57770 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57788 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57796 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57806 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57792 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57814 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57818 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57832 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57846 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57838 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57856 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57870 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57880 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57854 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57898 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57892 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57902 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57912 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57924 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57942 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57926 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57948 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57964 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57972 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57994 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57974 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57984 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57992 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58002 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58004 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58024 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58012 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58056 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58040 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58058 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58060 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58078 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58090 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58072 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58098 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58102 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58126 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58106 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58100 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58114 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58142 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58146 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58158 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58160 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58166 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58174 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58188 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58192 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58208 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58224 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58194 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58220 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58236 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58242 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58252 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58268 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58260 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58270 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58286 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58284 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58288 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58296 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58304 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58306 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58316 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58332 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58336 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58350 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58354 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48916 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56044 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56066 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56058 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56032 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56074 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56106 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56084 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56116 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56094 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56108 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56160 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56140 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56130 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56144 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56150 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56152 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56182 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56168 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56216 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56226 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56190 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56206 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56192 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56238 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56230 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56262 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56248 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56276 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56304 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56290 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56298 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58368 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58376 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=8358) INFO 12-14 06:34:39 [loggers.py:347] Engine 000: Avg prompt throughput: 857.6 tokens/s, Avg generation throughput: 1063.2 tokens/s, Running: 32 reqs, Waiting: 224 reqs, Finished: 32 reqs, GPU KV cache usage: 4.0%, Prefix cache hit rate: 24.6%
+INFO:     127.0.0.1:52600 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52616 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52628 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52632 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56332 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56318 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56354 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56340 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56370 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56402 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56400 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56344 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56386 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56404 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56426 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56428 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56442 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56410 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56458 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56470 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56478 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56474 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56472 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56502 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56528 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56512 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56524 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56482 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56496 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56568 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56542 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56592 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56590 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56582 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56552 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56572 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52646 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52658 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52666 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52676 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52686 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=8358) INFO 12-14 06:34:49 [loggers.py:347] Engine 000: Avg prompt throughput: 211.2 tokens/s, Avg generation throughput: 1225.6 tokens/s, Running: 32 reqs, Waiting: 224 reqs, Finished: 32 reqs, GPU KV cache usage: 4.8%, Prefix cache hit rate: 33.5%
+INFO:     127.0.0.1:52700 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56608 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50904 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56622 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56620 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56636 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56652 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56672 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56684 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56692 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56656 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56702 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56708 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56716 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56726 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56736 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56752 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56760 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56754 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56772 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56786 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56802 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56822 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56828 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56842 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56806 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56812 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56866 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56830 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56870 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56874 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56858 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56904 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56900 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50916 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50924 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50938 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50950 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50954 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50956 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56890 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56920 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56910 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56930 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56922 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56972 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56956 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56944 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57014 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57024 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56986 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57002 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57042 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57054 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57038 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57046 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57096 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57080 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57064 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57088 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57098 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57160 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57108 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57128 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57118 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57152 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57164 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50968 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57212 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57190 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57140 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57198 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57176 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50984 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=8358) INFO 12-14 06:34:59 [loggers.py:347] Engine 000: Avg prompt throughput: 1439.8 tokens/s, Avg generation throughput: 1123.2 tokens/s, Running: 32 reqs, Waiting: 224 reqs, Finished: 64 reqs, GPU KV cache usage: 3.6%, Prefix cache hit rate: 38.5%
+INFO:     127.0.0.1:50986 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43138 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43144 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43146 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43152 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57222 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57230 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57232 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57258 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57274 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57246 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57252 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57312 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57314 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57288 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57304 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57290 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57356 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57344 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43154 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57328 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43166 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43182 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43186 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43188 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=8358) INFO 12-14 06:35:09 [loggers.py:347] Engine 000: Avg prompt throughput: 1599.9 tokens/s, Avg generation throughput: 1105.9 tokens/s, Running: 32 reqs, Waiting: 208 reqs, Finished: 32 reqs, GPU KV cache usage: 4.4%, Prefix cache hit rate: 34.9%
+INFO:     127.0.0.1:37942 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37944 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37956 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37972 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37982 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37988 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38000 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38014 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38030 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=8358) INFO 12-14 06:35:19 [loggers.py:347] Engine 000: Avg prompt throughput: 1593.3 tokens/s, Avg generation throughput: 1112.5 tokens/s, Running: 32 reqs, Waiting: 176 reqs, Finished: 32 reqs, GPU KV cache usage: 4.8%, Prefix cache hit rate: 32.0%
+INFO:     127.0.0.1:38040 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56188 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56194 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56202 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56210 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56228 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56234 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56244 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56256 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56266 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=8358) INFO 12-14 06:35:29 [loggers.py:347] Engine 000: Avg prompt throughput: 3276.3 tokens/s, Avg generation throughput: 971.5 tokens/s, Running: 32 reqs, Waiting: 112 reqs, Finished: 64 reqs, GPU KV cache usage: 3.6%, Prefix cache hit rate: 27.1%
+INFO:     127.0.0.1:52842 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52844 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52860 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52876 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52888 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52890 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52904 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52914 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52918 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=8358) INFO 12-14 06:35:39 [loggers.py:347] Engine 000: Avg prompt throughput: 1593.3 tokens/s, Avg generation throughput: 1113.0 tokens/s, Running: 32 reqs, Waiting: 80 reqs, Finished: 32 reqs, GPU KV cache usage: 4.0%, Prefix cache hit rate: 25.3%
+INFO:     127.0.0.1:52926 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52498 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52512 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52524 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52526 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52540 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52542 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52550 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52554 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52558 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=8358) INFO 12-14 06:35:49 [loggers.py:347] Engine 000: Avg prompt throughput: 1638.3 tokens/s, Avg generation throughput: 1106.8 tokens/s, Running: 32 reqs, Waiting: 48 reqs, Finished: 32 reqs, GPU KV cache usage: 4.8%, Prefix cache hit rate: 23.6%
+INFO:     127.0.0.1:52564 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57384 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57396 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57404 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57408 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57414 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57426 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57438 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57452 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57466 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=8358) INFO 12-14 06:35:59 [loggers.py:347] Engine 000: Avg prompt throughput: 2457.2 tokens/s, Avg generation throughput: 1028.1 tokens/s, Running: 16 reqs, Waiting: 0 reqs, Finished: 64 reqs, GPU KV cache usage: 1.8%, Prefix cache hit rate: 21.5%
+INFO:     127.0.0.1:53874 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53876 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53888 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53890 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53904 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57222 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57230 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53908 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=8596) INFO 12-14 06:36:05 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGINT
+(APIServer pid=8358) INFO 12-14 06:36:05 [launcher.py:263] [shutdown] API server: shutdown triggered
+(APIServer pid=8358) INFO 12-14 06:36:05 [launcher.py:276] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(EngineCore pid=8596) INFO 12-14 06:36:05 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=8596) INFO 12-14 06:36:05 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=8596) INFO 12-14 06:36:05 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+(APIServer pid=8358) INFO 12-14 06:36:05 [core_client.py:832] [shutdown] MPClient: start timeout=0s
+(APIServer pid=8358) INFO 12-14 06:36:05 [core_client.py:834] [shutdown] MPClient: stopping engine manager
+(APIServer pid=8358) INFO 12-14 06:36:05 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=8358) WARNING 12-14 06:36:05 [utils.py:761] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=8358) WARNING 12-14 06:36:05 [utils.py:766] [shutdown] Process manager: force killing remaining process EngineCore pid 8596
+(APIServer pid=8358) INFO 12-14 06:36:05 [core_client.py:836] [shutdown] MPClient: engine manager stopped
+(APIServer pid=8358) INFO 12-14 06:36:05 [core_client.py:837] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=8358) INFO 12-14 06:36:05 [core_client.py:839] [shutdown] MPClient: complete
+(APIServer pid=8358) INFO 12-14 06:36:05 [launcher.py:285] [shutdown] API server: engine client stopped
+(APIServer pid=8358) INFO 12-14 06:36:05 [launcher.py:288] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=8358) INFO 12-14 06:36:05 [launcher.py:311] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-c3vmatt4'}
+  warnings.warn(

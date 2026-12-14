@@ -1,0 +1,63 @@
+
+=== 1_kv_cache: gpu-memory-utilization=0.9 ===
+  out tok/s=2384.8  p95 TTFT=2816 ms  p95 TPOT=48.5 ms  KV p95=0.21892433128307826
+
+=== 1_kv_cache: gpu-memory-utilization=0.6 ===
+  out tok/s=2372.2  p95 TTFT=2715 ms  p95 TPOT=48.8 ms  KV p95=0.47493036211699163
+
+=== 1_kv_cache: gpu-memory-utilization=0.5 ===
+  out tok/s=2362.7  p95 TTFT=2902 ms  p95 TPOT=49.1 ms  KV p95=0.7927648578811369
+
+=== 1_kv_cache: gpu-memory-utilization=0.45 ===
+  out tok/s=2145.6  p95 TTFT=3783 ms  p95 TPOT=61.1 ms  KV p95=0.9976544175136826
+
+=== 1_kv_cache: gpu-memory-utilization=0.4 ===
+  out tok/s=1515.1  p95 TTFT=14322 ms  p95 TPOT=59.3 ms  KV p95=1.0
+
+Done. Results in results/1_kv_cache/  ->  python3 bench/analyze.py
+
+=== 2_max_num_seqs: max-num-seqs=32 ===
+  out tok/s=1081.5  p95 TTFT=54139 ms  p95 TPOT=29.4 ms  KV p95=0.04800600075009376
+
+=== 2_max_num_seqs: max-num-seqs=64 ===
+  out tok/s=1719.8  p95 TTFT=29685 ms  p95 TPOT=36.3 ms  KV p95=0.09639764026609765
+
+=== 2_max_num_seqs: max-num-seqs=128 ===
+  out tok/s=2462.2  p95 TTFT=16647 ms  p95 TPOT=49.8 ms  KV p95=0.1938123500441975
+
+=== 2_max_num_seqs: max-num-seqs=256 ===
+  out tok/s=3133.8  p95 TTFT=6089 ms  p95 TPOT=65.2 ms  KV p95=0.35675811098584487
+
+Done. Results in results/2_max_num_seqs/  ->  python3 bench/analyze.py
+
+=== 3_batched_tokens_rag: max-num-batched-tokens=512 ===
+  out tok/s=543.7  p95 TTFT=8475 ms  p95 TPOT=63.3 ms  KV p95=0.1903303992856232
+
+=== 3_batched_tokens_rag: max-num-batched-tokens=1024 ===
+  out tok/s=581.9  p95 TTFT=6206 ms  p95 TPOT=108.3 ms  KV p95=0.2647531572904708
+
+=== 3_batched_tokens_rag: max-num-batched-tokens=2048 ===
+  out tok/s=581.5  p95 TTFT=5632 ms  p95 TPOT=109.9 ms  KV p95=0.27022422648127276
+
+=== 3_batched_tokens_rag: max-num-batched-tokens=4096 ===
+  out tok/s=572.4  p95 TTFT=5794 ms  p95 TPOT=110.1 ms  KV p95=0.27747161627758643
+
+Done. Results in results/3_batched_tokens_rag/  ->  python3 bench/analyze.py
+
+=== 4_batched_tokens_chat: max-num-batched-tokens=512 ===
+  out tok/s=1709.6  p95 TTFT=1576 ms  p95 TPOT=34.8 ms  KV p95=0.10197898184795963
+
+=== 4_batched_tokens_chat: max-num-batched-tokens=1024 ===
+  out tok/s=1670.8  p95 TTFT=1392 ms  p95 TPOT=35.7 ms  KV p95=0.1046267230790228
+
+=== 4_batched_tokens_chat: max-num-batched-tokens=2048 ===
+  out tok/s=1648.9  p95 TTFT=1553 ms  p95 TPOT=36.2 ms  KV p95=0.10504718916700861
+
+=== 4_batched_tokens_chat: max-num-batched-tokens=4096 ===
+  out tok/s=1617.8  p95 TTFT=1908 ms  p95 TPOT=36.5 ms  KV p95=0.10620937629650118
+
+Done. Results in results/4_batched_tokens_chat/  ->  python3 bench/analyze.py
+/usr/lib/python3/dist-packages/pyparsing/core.py:5640: SyntaxWarning: 'return' in a 'finally' block
+  return self.__class__.__name__ + ": " + retString
+Wrote results/report.md and 4 chart(s).
+Report: results/report.md

@@ -1,0 +1,14 @@
+# Private notes
+kubex/
+
+# Harness and config (not published)
+docker-compose.yaml
+.env
+run_all.sh
+bench/
+hf-cache/
+
+# Decks and drafts
+*.pptx
+posts/
+deliverables/
